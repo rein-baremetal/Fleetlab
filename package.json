@@ -1,0 +1,69 @@
+{
+  "name": "fleetlab",
+  "productName": "FleetLab",
+  "version": "1.0.0",
+  "description": "Scan an Android app (APK/AAB) across a fleet of emulated devices: crashes, hostile conditions, and security findings.",
+  "main": "src/main/main.js",
+  "author": "FleetLab",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win --x64 --publish never",
+    "fetch-bundletool": "node scripts/fetch-bundletool.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.fleetlab.app",
+    "productName": "FleetLab",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "FleetLab-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "FleetLab-Portable-${version}.${ext}"
+    }
+  }
+}

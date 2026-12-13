@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "file": "InsecureBankv2.apk",
+      "expected": ["debuggable", "backup", "exported-component", "exported-provider", "hardcoded-secret", "insecure-storage", "weak-crypto", "cleartext"]
+    },
+    {
+      "file": "DIVA.apk",
+      "expected": ["debuggable", "insecure-storage", "exported-component", "exported-provider", "hardcoded-secret", "insecure-webview"]
+    }
+  ]
+}
