@@ -1,4 +1,5 @@
 # FleetLab
+<img width="1201" height="604" alt="FleetLab-–-app-scan-console-12-13-2026_08_51_AM" src="https://github.com/user-attachments/assets/e465eb6c-eef5-46ef-a264-6792f42bb241" />
 
 Desktop app (Windows .exe, built with Electron) that scans an Android app (`.apk` or `.aab`) across a fleet of emulated devices and gives you one report: crashes and ANRs grouped by stack, install/launch failures, cold-start time, and security findings.
 
